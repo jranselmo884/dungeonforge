@@ -33,7 +33,7 @@ class StateTest {
     private CommandParser parser;
     private CommandHistory history;
     private Player player;
-    private final MonsterFactory monsterFactory = new MonsterFactory();
+    private MonsterFactory monsterFactory;
 
     @BeforeEach
     void setUp() {
@@ -41,6 +41,7 @@ class StateTest {
         RandomSource.resetForTests();
 
         player = new Player("Tester");
+        monsterFactory = new MonsterFactory();
         GameWorld world = new GameWorld(player, monsterFactory);
         EventBus bus = new EventBus();
         QuestTracker quests = new QuestTracker(bus);

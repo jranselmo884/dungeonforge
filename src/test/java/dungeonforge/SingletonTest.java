@@ -20,7 +20,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * different claims and only the stronger one proves the constraint holds.
  */
 class SingletonTest {
-
     private final MonsterFactory monsterFactory = new MonsterFactory();
 
     @BeforeEach

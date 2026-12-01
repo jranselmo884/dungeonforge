@@ -31,7 +31,7 @@ class CommandTest {
     private CommandParser parser;
     private CommandHistory history;
     private Player player;
-    private final MonsterFactory monsterFactory = new MonsterFactory();
+    private MonsterFactory monsterFactory = new MonsterFactory();
 
     @BeforeEach
     void setUp() {
