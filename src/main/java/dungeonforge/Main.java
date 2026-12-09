@@ -47,7 +47,7 @@ import java.util.List;
  */
 public final class Main {
 
-    public static final String VERSION = "0.12.0";
+    public static final String VERSION = "0.13.0";
 
     private Main() { }
 
@@ -94,17 +94,11 @@ public final class Main {
         } else {
             BufferedReader in = new BufferedReader(
                     new InputStreamReader(System.in, StandardCharsets.UTF_8));
-
             while (session.isRunning()) {
                 session.prompt();
                 System.out.flush();
-
                 String line;
-                try {
-                    line = in.readLine();
-                } catch (Exception e) {
-                    break;
-                }
+                try { line = in.readLine(); } catch (Exception e) { break; }
                 if (line == null) break;
                 System.out.println();
                 session.runLine(line);
