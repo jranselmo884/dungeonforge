@@ -159,14 +159,14 @@ $C src/main/java/dungeonforge/items/Chest.java | grep -c 'implements Item'
 
 Finish US-10.2, then play the game again and try `take <the chest's name>`.
 
-**What happened?** ______
+**What happened?** ___"There is no item like that"___
 
 **Complete this sentence:**
 
-> A chest is an `Item` now and I still cannot pick one up, because ______________________________
+> A chest is an `Item` now and I still cannot pick one up, because __________we have not changed the game to offer the chest as a item in a room.__________
 
 
-**Which story owns that, and which of its acceptance criteria?** ______
+**Which story owns that, and which of its acceptance criteria?** ___10.3 AC3___
 
 ---
 
