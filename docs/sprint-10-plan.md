@@ -23,7 +23,7 @@
 | Sprint 7 (Wk 9) | 11 | ____ |
 | Sprint 8 (Wk 10) | 12 | ____ |
 | Sprint 9 (Wk 12) | 10 | __6__ |
-| **Sprint 10 (Wk 13)** | **10** | ____ |
+| **Sprint 10 (Wk 13)** | **10** | __5__ |
 
 **Seven sprints, seven empty Completed columns.** There are three sprints left after this one.
 Part E asks for actual hours per story, and if Sprint 9's row is still blank, fill it in from
@@ -450,12 +450,12 @@ there and never meant anything.
 
 | Story | Estimated | Actual hours | High, low, about right? |
 |---|---|---|---|
-| **US-9.4** (carry-over) | **1** | | |
-| US-10.1 | 3 | | |
-| US-10.2 | 2 | | |
-| US-10.3 | 4 | | |
+| **US-9.4** (carry-over) | **1** |1 | about right|
+| US-10.1 | 3 | 4| low|
+| US-10.2 | 2 | 4| low|
+| US-10.3 | 4 | 5| low|
 
-**Points completed:** ____ · **Running velocity:** ____
+**Points completed:** __10__ · **Running velocity:** ____
 
 **Seventh sprint with an empty Completed column, and three sprints left to use the number on.**
 
@@ -466,3 +466,7 @@ there and never meant anything.
 **And one specific question this week:** US-10.1's tests passed unmodified after US-10.3 threw
 away the class they were written against. In one sentence, what does that tell you about what a
 test should assert?
+
+A test that asserts against the shape of the pattern and the relationship between client code and the actual code that 
+performs the task. If a test asserts against particular classes that it likely will not survive refactors and does not
+employ the open closed principle.

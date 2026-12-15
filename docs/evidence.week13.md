@@ -143,13 +143,13 @@ $C src/main/java/dungeonforge/items/Chest.java | grep -c 'implements Item'
 
 | | Before | After |
 |---|---|---|
-| files that know a room has two containers |6 | |
-| collections a `Room` keeps items in | 2| |
-| search methods in `TakeCommand` | 2| |
-| `Chest` is an `Item` (yes/no) |no | |
-| files that sum item weight | 0| |
-| `take <chest>` works (yes/no) |no | |
-| `totalLoot()` after dropping two items |unchanged | |
+| files that know a room has two containers |6 |0 |
+| collections a `Room` keeps items in | 2| 1|
+| search methods in `TakeCommand` | 2| 1|
+| `Chest` is an `Item` (yes/no) |no | yes|
+| files that sum item weight | 0| 2 (Player & TakeCommand)|
+| `take <chest>` works (yes/no) |no |yes |
+| `totalLoot()` after dropping two items |unchanged |+2, updates with floorItems now |
 
 *(After column at the end of the sprint. **Nothing in it may be a guess.**)*
 
@@ -166,7 +166,7 @@ Finish US-10.2, then play the game again and try `take <the chest's name>`.
 > A chest is an `Item` now and I still cannot pick one up, because __________we have not changed the game to offer the chest as a item in a room.__________
 
 
-**Which story owns that, and which of its acceptance criteria?** ___10.3 AC3___
+**Which story owns that, and which of its acceptance criteria?** ___10.3 AC1/AC3___
 
 ---
 
@@ -183,44 +183,53 @@ mvn test
 **Paste all three.**
 
 ```
-
+oneWalkReachesItemsWhereverTheRoomKeepsThem
+countingLootNoLongerForgetsTheFloor
+removeTakesTheItemOutOfWhicheverCollectionItWasIn
 ```
 
 **US-10.1's tests were written against a class that no longer exists, and they still pass. In one
 sentence: what were they actually asserting?**
 
+They were asserting how the a room's items behave and what happens when an item is added or removed from a floor.
+Tests are were asserting against a class/pattern had to change.
 
 ### The bug nobody reported
 
-**Read the version of `totalLoot()` you started the week with. What did it count?** ______
+**Read the version of `totalLoot()` you started the week with. What did it count?** ___totalLoot() counts the number of
+items in room's chests throughout a floor___
 
-**What did it NOT count?** ______
+**What did it NOT count?** ___items on the floor, items player picked up or dropped___
 
-**Why was that invisible?** ______
+**Why was that invisible?** ___totalLoot() was looking in at the chests contents without taking a second search to look 
+at the floorItems___
 
 **Paste your before-and-after measurement** — `totalLoot()` with nothing on the floor, then after
 dropping two items.
 
 ```
-
+before: 0
+after : 2
 ```
 
 **One sentence, and be careful with it: did Iterator FIND this bug?** *(There is a wrong answer
 that sounds good.)*
 
+Iterator did not find this bug as it needed to be corrected from a functional standpoint, Iterator just gave us a 
+tool to change how the bug was occurring. 
 
 ---
 
 ## 6. AFTER — what an iterator cannot do
 
-**After US-10.1, how many files still knew a room had two containers?** ______
+**After US-10.1, how many files still knew a room had two containers?** ___2___
 
 **Name them, and for each one say why `Room.contents()` could not serve it:**
 
 | File | Why not |
 |---|---|
-| | |
-| | |
+| TurnSnapshot| its purpose is to revert a game's state so it needs to know exactly how to undo any changes|
+| CompositeIterator|it is trasversing through the whole tree and checks if each node is actually a leaf/child |
 | | |
 
 **One of those three still reads the room's collections directly in your finished code. Which,
@@ -238,39 +247,48 @@ and is that a failure to finish the refactor? Answer yes or no and defend it.**
 
 **Head First puts `add()` on the Component and lets leaves throw (p. 364). You did not.**
 
-**Name one thing a caller cannot write because of that choice.** ______
+**Name one thing a caller cannot write because of that choice.** ___cannot throw a error exception to catch___
 
-**Name one thing that cannot go wrong at run time because of it.** ______
+**Name one thing that cannot go wrong at run time because of it.** ___any errors will be caught at compile time instead
+of runtime because of where add/remove is for us___
 
 **Which would you choose for a library used by strangers? Is that the same answer you gave for
 this codebase?**
+
+I would rather use add() on a leaf vs a component because it implies safety and gives us a guard against just compiling 
+the code and finding out at runtime that we have an error.
 
 
 ### The two walks
 
 | | walks | means |
 |---|---|---|
-| `take <name>` | | |
-| `loot` | | |
+| `take <name>` |the tree |walks through the tree and through any composites(and their composites if there were any) |
+| `loot` | surface level| grabs the items it sees first on its walk, grabs chests not its contents|
 
 **One sentence: what goes wrong if `loot` walks the tree?**
 
+If loot walks the tree then after the chest is taken, loot searches for the items that were in the chest but are now 
+still in the chest but the player has the chest, not the floor.
 
 ### Leaves
 
-**How many Leaf classes did you change this week?** ______
+**How many Leaf classes did you change this week?** ___0___
 
 **One sentence on what that number says about the pattern.**
 
+The Iterator and composite pattern work together to uphold the open closed principle, as we can change how the walk is 
+taken while not changing the leaves and nodes themselves.
 
 ### Retro line
 
 | Pattern | Gave | Took |
 |---|---|---|
-| Iterator | | |
-| Composite | | |
+| Iterator | access to a tree without knowing what containers are in tree|separate containers for chests and floorItems |
+| Composite | lets us treat chests as an item too so that a player can take the entire chest instad of just its conents|flexibilty to have chests be treated differently than other items(required method implementation as it implements items now) |
 
 **And: the composite walk yields a container before its contents. Name the player-facing bug
 that comes back if you reverse it.**
 
-
+If we reverse the order of the composite walk we get the chest's contents being taken before a chest and the player will
+be unable to pick up a chest just as before as the compositeIterator will skip over the empty chest.
