@@ -63,6 +63,7 @@ public final class TurnSnapshot {
             Item i = it.next();
             if (i instanceof Chest c) chestContents.put(c, new ArrayList<>(c.getContents()));
         }
+
         for (Monster m : room.getMonsters()) {
             monsterHp.put(m, m.getHp());
             monsterStrategies.put(m, m.getStrategy());

@@ -11,7 +11,7 @@ public class TakeCommand extends AbstractCommand {
     @Override
     protected boolean doExecute() {
         Item found = null;
-        for (java.util.Iterator<Item> it = room().contents(); it.hasNext(); ) {
+        for (java.util.Iterator<Item> it  = room().contents(); it.hasNext(); ) {
             Item candidate = it.next();
             if (matches(candidate)) {
                 it.remove();

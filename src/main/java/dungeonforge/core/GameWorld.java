@@ -122,8 +122,7 @@ public class GameWorld {
         int n = 0;
         for (DungeonLevel l : levels) {
             for (Room r : l.getRooms()) {
-
-                for (java.util.Iterator<Item> it = r.contents(); it.hasNext(); it.next()) n++;
+                for( java.util.Iterator<Item> it = r.contents(); it.hasNext(); it.next()) n++;
             }
         }
         return n;

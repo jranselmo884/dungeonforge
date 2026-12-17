@@ -28,14 +28,13 @@ public class CarryOverTest {
         RandomSource.resetForTests();
     }
 
-
-    // ===================== US-8.5 =====================
+    // ===================== US-8.5 : the carry-over =====================
 
     @Test
     void enchantmentNamesAreCaseAndWhitespaceInsensitive() {
         assertTrue(EnchantmentRegistry.isKnown("FLAMING"), "a player typing in caps is not an error");
         assertTrue(EnchantmentRegistry.isKnown("  frost  "));
-        assertTrue(EnchantmentRegistry.isKnown("Vampiric"), "nor is ordinary capitalization");
+        assertTrue(EnchantmentRegistry.isKnown("Vampiric"), "nor is ordinary capitalisation");
 
         Weapon w = EnchantmentRegistry.apply("  FLAMING ", new BasicWeapon("Iron Sword", 3.0, 40, 8));
         assertEquals("Flaming Iron Sword", w.getName());
@@ -51,30 +50,28 @@ public class CarryOverTest {
         }
     }
 
-    // ============ US-9.4, carried from sprint 9 ===================================
+    // ==================== US-9.4, carried from spring 9 =========================
 
     @Test
     void theDamageWarningTracksThePlayersOwnMaximumNotTheStartingValue() {
         Player p = new Player("Tester");
         EventBus bus = new EventBus();
         List<String> heard = new ArrayList<>();
-        bus.subscribe(e -> {if (e.getType() == EventType.MESSAGE) heard.add(String.valueOf(e.get("text")));});
+        bus.subscribe(e -> { if (e.getType() == EventType.MESSAGE) heard.add(String.valueOf(e.get("text")));});
         bus.subscribe(new DamageMeter(bus, p, 0.25));
 
         int originalMax = p.getMaxHp(); // 80
         p.setMaxHp(originalMax * 2); // 160
 
-        int between = (int)Math.round(0.25 * originalMax) + 10;
+        int between  = (int)Math.round(0.25 * originalMax) + 10;
 
         p.setHp((int)Math.round(0.25 * p.getMaxHp()) + 10);
         bus.publish(GameEvent.of(EventType.DAMAGE_TAKEN, "amount", 1));
-        assertTrue(heard.stream().noneMatch(s -> s.contains("DANGER")), "50 of 160 is not nearly dead");
+        assertTrue(heard.stream().noneMatch( s -> s.contains("DANGER")), "50 of 160 is not nearly dead");
 
         p.setHp(between);
         bus.publish(GameEvent.of(EventType.DAMAGE_TAKEN, "amount", 1));
-        assertTrue(heard.stream().anyMatch(s -> s.contains("DANGER")),
-                "30 of 160 is below a quarter, so the warning must fire.");
-
-
+        assertTrue(heard.stream().anyMatch( s -> s.contains("DANGER")),
+                "30 of 160 is below a quarter, so the warning must fire");
     }
 }
