@@ -55,7 +55,7 @@ the wrong order.
 **0.5** After US-10.4, run everything again and write the results. Which number did not move,
 and why is that acceptable this sprint?
 
-> 
+> 1, 2, 0, 2, 0, 2, floor 1 -> 1   carried false
 
 ---
 
@@ -74,17 +74,20 @@ grep -c 'You die in the dark' /tmp/before-11.1.txt
 
 **1.1** Write the six numbers.
 
-> ✍️ _your answer_
+> 3, 3, 1, 30, 247, 2
 
 **1.2** Open `Combat.monsterActs`. A melee blow and a ranged blow are computed in two different
 `case` arms. List every rule about damage you can find in `Combat`, and say which arm applies it.
 
-> ✍️ _your answer_
+> 1. damageFrom(State dependent) for both
+> 2. Floor/minimum damage of 1 for both
+> 3. Multiplier of 0.8 to damage for ranged attacks
+> 4. another floor for damage of 1 for ranged attacks after the 0.8 multiplier
 
 **1.3** If you had to add "defense reduces damage" today, how many places in `Combat` would you
 edit?
 
-> ✍️ _your answer_
+> At least the two arms of attack (ATTACK and RANGED_ATTACK) 
 
 ---
 
