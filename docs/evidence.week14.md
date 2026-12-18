@@ -102,16 +102,19 @@ grep 'DEF' /tmp/before-11.1.txt | tail -1
 
 **2.1** Write the three numbers and paste the status line.
 
-> ✍️ _your answer_
+> 0, 0, 3
+> 
+>`Delver  HP 0/80  ATK 15  DEF 3  Gold 688  XP 344  Carry 21.9/60.0kg  wielding Notched Shortsword [dmg 5] (2.5kg, 25g)`
 
 **2.2** The status line says `DEF 3`. What has that 3 done for the player in eleven weeks?
 Answer with a number from 2.1.
 
-> ✍️ _your answer_
+> Nothing. We have zero methods calling for a getDefense() and no one who knows what armor is or how to equip armor.
 
 **2.3** Every theme kit creates an `Armor`. What can a player do with one?
 
-> ✍️ _your answer_
+> The player can only pick up the armor and carry it with them throughout game, value or defense does nothing for the 
+> player.
 
 ---
 
@@ -123,11 +126,12 @@ printf 'equip sword\ndrop sword\nstatus\nquit\n' | java -cp target/classes dunge
 
 **3.1** Write the number. What should it be?
 
-> ✍️ _your answer_
+> 2; the number should be 0, sword ends up on floor.
 
 **3.2** Which command forgot something, and what?
 
-> ✍️ _your answer_
+> It removes the item from the inventory but never un-equips the item, game assumes the now gone item is still in the 
+> player's hand.
 
 ---
 
@@ -148,17 +152,20 @@ US-10.4 adds three `== Level` lines, and those are not this story's doing.)
 
 **4.1** Write the seven numbers.
 
-> ✍️ _your answer_
+> 2, 0, 0, WALK command, 0, 6, 196
 
 **4.2** `diff` printed 0 lines over a 419-line transcript with 30 blows in it. What does that
 prove, and what does it not prove?
 
-> ✍️ _your answer_
+> It proves that we keep the current functionality while implementing the open closed principle to our attack types. It 
+> does not prove that 
 
 **4.3** Six new files and `Combat` got one line shorter. Was that a good trade *so far*?
 Be honest; §5 will change your answer.
 
-> ✍️ _your answer_
+> Yes and no, we gained open/closed in regard to attack types and how they are calculated, Combat has less need to be 
+> modified directly if we add another attack type. However, we did have to add 6 new files to gain this so until we add 
+> another attack type/rule it was not a *great* trade.
 
 ---
 
@@ -186,32 +193,37 @@ printf 'equip sword\ndrop sword\nstatus\nquit\n' | java -cp target/classes dunge
 
 **5.1** How many tests failed the moment defense started working? Name them.
 
-> ✍️ _your answer_
+> 1, `PipelineProxyTest.wornArmorAddsToDefenseAndComesOffAgain`
 
 **5.2** Every monster blow in the game just got 3 points weaker and 195 of 196 tests did not
 notice. Is that good news or bad news?
 
-> ✍️ _your answer_
+> Good and bad. Good because, we accomplished what the pipeline was supposed to buy us. Bad because we never wrote a 
+> test that checks for what a monster's attack should do for damage.
 
 **5.3** Write the eight numbers from the second block and paste the status line.
 
-> ✍️ _your answer_
+> 0, 1, walk command, 33, 59, 0, 0, `Delver  HP 46/80  ATK 15  DEF 3  Gold 860  XP 430  Carry 33.4/60.0kg  wielding Notched Shortsword [dmg 5] (2.5kg, 25g) wearing Direwolf pup`
+> , 0
 
 **5.4** Same 113 commands. Before: 30 blows, 247 damage, dead in the boss room. After: 33 blows,
 59 damage, alive. Why are there *more* blows?
 
-> ✍️ _your answer_
+> Player has a defense stat that works now and can equip armor to fare better against the Boss where the player used to
+> die. Player finishes fight alive and boss fight lasts 3 more turns.
 
 **5.5** `git diff --stat` on `Combat.java` printed nothing. Finish this sentence with numbers:
 "Adding the defense rule cost ___ new class(es) and ___ changed line(s) in the pipeline, and ___
 line(s) in `Combat`."
 
-> ✍️ _your answer_
+> Adding the defense rule cost 1 new class(es) and 1 changed line(s) in the pipeline, and 0 line(s) in Combat.
 
 **5.6** 33 blows cost 59 points, under 2 a blow, with `DEF 12`. Which step is doing most of the
 work now, and is that a pattern problem or a numbers problem?
 
-> ✍️ _your answer_
+> MinimumDamageStep is flooring most of the damage taken to 1 which is coming under 1 before the MinimumDamageStep. This is a result of our implementing the Defense stat and
+> now the Attack stats are not as effective. Game will likely have to be rebalanced to account for the monster's lack of 
+> relative attack power.
 
 ---
 
