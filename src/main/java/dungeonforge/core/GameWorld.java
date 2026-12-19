@@ -1,24 +1,15 @@
 package dungeonforge.core;
 
 import dungeonforge.config.GameConfig;
-import dungeonforge.config.RandomSource;
-import dungeonforge.factory.BossRoomPopulator;
 import dungeonforge.factory.MonsterFactory;
-import dungeonforge.factory.RoomPopulator;
-import dungeonforge.factory.StandardRoomPopulator;
 import dungeonforge.factory.ThemeKit;
 import dungeonforge.factory.ThemeRegistry;
-import dungeonforge.factory.TreasureRoomPopulator;
 import dungeonforge.generate.GeneratorRegistry;
 import dungeonforge.generate.LevelGenerator;
 import dungeonforge.items.Item;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Deque;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 /**
  * WEEK 1 -- the world.
@@ -95,15 +86,6 @@ public class GameWorld {
         return levels.get(0);
     }
 
-    /**
-     * The only place that chooses BETWEEN populators. Note that it returns the abstract type,
-     * so everything downstream is written against RoomPopulator and never against a subclass.
-     */
-    private RoomPopulator populatorFor(ThemeKit theme, boolean isFinalRoom) {
-        if (isFinalRoom) return new BossRoomPopulator(theme);
-        if (RandomSource.getInstance().nextDouble() < 0.30) return new TreasureRoomPopulator(theme);
-        return new StandardRoomPopulator(theme);
-    }
 
     public Player getPlayer()             { return player; }
     public List<DungeonLevel> getLevels() { return levels; }
@@ -122,8 +104,7 @@ public class GameWorld {
         int n = 0;
         for (DungeonLevel l : levels) {
             for (Room r : l.getRooms()) {
-
-                for (java.util.Iterator<Item> it = r.contents(); it.hasNext(); it.next()) n++;
+                for( java.util.Iterator<Item> it = r.contents(); it.hasNext(); it.next()) n++;
             }
         }
         return n;

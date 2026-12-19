@@ -47,7 +47,7 @@ public class Chest implements Item {
 
     public List<Item> getContents() { return contents; }
 
-    public void add(Item item) {
+    public void add(Item item)     {
         if (item == this) throw new IllegalArgumentException("a chest cannot contain itself.");
         contents.add(item);
     }

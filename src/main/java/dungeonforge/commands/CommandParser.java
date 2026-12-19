@@ -205,18 +205,14 @@ public class CommandParser {
                 if (m.isAlive()) b.append(" ").append(m.describe());
             }
         }
-
-
         for (Item i : room.getFloorItems()) {
             if (i instanceof Chest) continue;
             b.append("\n  On the floor: ").append(i.describe());
         }
-
         for (Chest c : room.getChests()) {
             b.append("\n  ").append(c.describe()).append(":");
             for (java.util.Iterator<Item> it = c.children(); it.hasNext(); ) {
                 b.append("\n    - ").append(it.next().describe());
-
             }
         }
 
